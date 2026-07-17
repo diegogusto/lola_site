@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para o Meu Amor ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&family=Sacramento&family=Pinyon+Script&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            touch-action: manipulation;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =========================================
+            TELA DE LOGIN
+           ========================================= */
+        #telaLogin {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #000000 0%, #330000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            transition: opacity 1.2s ease-out;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(15, 15, 15, 0.98);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+            border: 1px solid #440000;
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            z-index: 10;
+        }
+
+        .login-container h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff0000;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .login-container p {
+            color: #cccccc;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 15px;
+            background-color: #1a1a1a;
+            border: 2px solid #440000;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            outline: none;
+            margin-bottom: 20px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            -webkit-appearance: none;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
+        input[type="date"]:focus { border-color: #ff0000; }
+
+        button {
+            background: #ff0000; color: white; border: none; padding: 15px 30px;
+            border-radius: 25px; font-size: 1.1rem; font-family: 'Poppins', sans-serif;
+            font-weight: 600; cursor: pointer; transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+            width: 100%; -webkit-tap-highlight-color: transparent;
+        }
+        button:hover { background: #cc0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.6); }
+        button:active { transform: scale(0.98); }
+
+        .erro-msg { color: #ff4444; font-size: 0.9rem; margin-top: 15px; display: none; font-weight: 600; }
+
+        .shake { animation: tremer 0.4s; }
+        @keyframes tremer {
+            0% { transform: translateX(0); } 25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); } 75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Corações Flutuantes */
+        .coracao-fundo {
+            position: absolute; bottom: -100px; width: 20px; height: 20px;
+            background-color: #660000; transform: rotate(-45deg); animation: flutuar 5s infinite ease-in; opacity: 0.4;
+        }
+        .coracao-fundo::before, .coracao-fundo::after { content: ''; position: absolute; width: 20px; height: 20px; background-color: #660000; border-radius: 50%; }
+        .coracao-fundo::before { top: -10px; left: 0; } .coracao-fundo::after { top: 0; left: 10px; }
+
+        @keyframes flutuar {
+            0% { transform: translateY(0) rotate(-45deg) scale(1); opacity: 0.4; }
+            100% { transform: translateY(-100vh) rotate(-45deg) scale(1.5); opacity: 0; }
+        }
+
+        /* Partículas de fundo */
+        #particulas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; display: none; }
+        .particula { position: absolute; width: 3px; height: 3px; background-color: #ff0000; border-radius: 50%; opacity: 0; box-shadow: 0 0 5px #ff0000; animation: flutuarParticula 8s linear infinite; }
+        @keyframes flutuarParticula {
+            0% { transform: translateY(110vh) scale(1); opacity: 0; } 10% { opacity: 0.7; }
+            90% { opacity: 0.7; } 100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* =========================================
+            CONTEÚDO PRINCIPAL
+           ========================================= */
+        #conteudoPrincipal { display: none; position: relative; z-index: 1; width: 100%; }
+
+        .hero {
+            text-align: center; padding: 80px 20px; background: linear-gradient(135deg, #ff0000 0%, #660000 100%);
+            color: white; border-bottom-left-radius: 50% 10%; border-bottom-right-radius: 50% 10%;
+            box-shadow: 0 5px 20px rgba(255, 0, 0, 0.3); opacity: 0; transform: translateY(30px); animation: revelarSecao 1s ease-out forwards;
+        }
+        @keyframes revelarSecao { to { opacity: 1; transform: translateY(0); } }
+        .hero h1 { font-family: 'Sacramento', cursive; font-size: 4rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); line-height: 1.1; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; }
+
+        section {
+            max-width: 900px; margin: 30px auto; padding: 30px; text-align: center; background: #0a0a0a;
+            border-radius: 15px; box-shadow: 0 4px 15px rgba(255,0,0,0.1); border: 1px solid #1a1a1a;
+            opacity: 0; transform: translateY(30px); animation: revelarSecao 1s ease-out forwards; animation-delay: 0.3s; width: calc(100% - 30px);
+        }
+        section h2 { font-family: 'Sacramento', cursive; font-size: 3rem; color: #ff0000; margin-bottom: 20px; text-shadow: 0 0 5px rgba(255, 0, 0, 0.3); line-height: 1.2; }
+
+        .contador-box { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; font-size: 1.5rem; font-weight: bold; color: #ff0000; }
+        .contador-box div { background: #000000; padding: 15px 20px; border-radius: 10px; flex: 1 1 calc(25% - 15px); min-width: 80px; border: 1px solid #330000; }
+        .contador-box b { display: block; font-size: 2rem; line-height: 1; }
+        .contador-box span { display: block; font-size: 0.8rem; font-weight: 400; color: #aaaaaa; margin-top: 5px; }
+
+        .galeria-container { width: 100%; overflow: hidden; position: relative; cursor: grab; margin-top: 20px; border-radius: 10px; touch-action: pan-y; }
+        .galeria-container.arrastando { cursor: grabbing; }
+        .galeria-wrapper { display: flex; transition: transform 0.5s ease-out; will-change: transform; }
+        .foto-card { flex: 0 0 100%; width: 100%; height: 550px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid #330000; pointer-events: none; }
+        .foto-card img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+        .paginacao-dots { display: flex; justify-content: center; gap: 10px; margin-top: 15px; }
+        .dot { width: 10px; height: 10px; background-color: #330000; border-radius: 50%; cursor: pointer; transition: background-color 0.3s, transform 0.3s; }
+        .dot.active { background-color: #ff0000; box-shadow: 0 0 10px #ff0000; transform: scale(1.2); }
+
+        /* =========================================
+            CARTA DE AMOR: POLAROID + MANUSCRITO
+            (Com transições de Ida e Volta perfeitas)
+           ========================================= */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            height: 220px;
+            background-color: #330000;
+            margin: 180px auto 100px auto; 
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.15);
+            cursor: pointer;
+            perspective: 1000px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .envelope-front {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #5a0000; clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+            z-index: 3; border-radius: 8px; border-bottom: 2px solid #330000;
+        }
+
+        /* ESTADO BASE DA CARTA (Quando está fechada ou fechando) */
+        .flap {
+            position: absolute; top: 0; left: 0; width: 100%; height: 65%;
+            background-color: #7a0000; clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top; 
+            /* Quando FECHA: espera 0.6s (para o papel descer) e depois dobra */
+            transition: transform 0.4s ease-in-out 0.6s, z-index 0s 0.6s;
+            z-index: 5;
+        }
+
+        .selo-cera {
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            width: 60px; height: 60px; background-color: #aa1e1e;
+            border-radius: 50%; border: 2px solid #8c1919;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+            display: flex; justify-content: center; align-items: center; font-size: 1.5rem;
+            /* Quando FECHA: espera 1s para o selo reaparecer no final */
+            transition: opacity 0.3s ease 1s, transform 0.3s ease 1s;
+        }
+        .selo-cera::after { content: '❤️'; text-shadow: 0 0 5px rgba(0,0,0,0.5); }
+
+        .carta-papel {
+            position: absolute; bottom: 15px; left: 15px; right: 15px;
+            height: 180px; background-color: #fdfbf7;
+            background-image: radial-gradient(#d1ccc0 1px, transparent 1px);
+            background-size: 10px 10px; border-radius: 5px; z-index: 2; 
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05), 0 5px 15px rgba(0,0,0,0.2);
+            overflow-y: auto; overflow-x: hidden;
+            /* Quando FECHA: desce imediatamente */
+            transition: transform 0.6s ease-in-out, height 0.6s ease-in-out, z-index 0s 0.6s;
+        }
+
+        .foto-polaroid-interna, .texto-manuscrito {
+            opacity: 0;
+            /* Quando FECHA: apaga instantaneamente */
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .texto-manuscrito { transform: translateY(20px); }
+        .foto-polaroid-interna { transform: rotate(-3deg) scale(0.9); }
+
+        /* ESTADO ABERTO DA CARTA (Animações de Abertura) */
+        .mensagem.aberta .flap { 
+            transform: rotateX(180deg); 
+            z-index: 1; 
+            /* Quando ABRE: dobra na hora */
+            transition: transform 0.4s ease-in-out, z-index 0s 0.2s; 
+        }
+        
+        .mensagem.aberta .selo-cera { 
+            opacity: 0; transform: translateX(-50%) scale(0.5); 
+            /* Quando ABRE: some na hora */
+            transition: opacity 0.2s, transform 0.2s; 
+        }
+        
+        .mensagem.aberta .carta-papel {
+            transform: translateY(-160px) scale(1.03); 
+            height: 520px; 
+            z-index: 10; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            /* Quando ABRE: espera a aba abrir (0.4s) e sobe */
+            transition: transform 0.8s ease-in-out 0.4s, height 0.8s ease-in-out 0.4s, z-index 0s 0.4s;
+        }
+
+        .mensagem.aberta .foto-polaroid-interna {
+            opacity: 1; transform: rotate(-3deg) scale(1.05);
+            /* Quando ABRE: aparece depois do papel (1s) */
+            transition: opacity 0.6s ease 1s, transform 0.6s ease 1s;
+        }
+
+        .mensagem.aberta .texto-manuscrito {
+            opacity: 1; transform: translateY(0);
+            /* Quando ABRE: aparece logo depois da foto (1.2s) */
+            transition: opacity 0.8s ease 1.2s, transform 0.8s ease 1.2s;
+        }
+
+        /* Estilização interna da Carta */
+        .foto-polaroid-interna {
+            background: white; padding: 10px 10px 25px 10px; width: 80%; max-width: 200px; margin: 30px auto 20px auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); position: relative;
+        }
+        .foto-polaroid-interna::before {
+            content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(5deg);
+            width: 60px; height: 22px; background-color: rgba(255, 255, 255, 0.5); border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05); z-index: 2;
+        }
+        .foto-polaroid-interna img { width: 100%; height: 180px; object-fit: cover; filter: sepia(20%) contrast(1.1); }
+        .legenda-polaroid { font-family: 'Sacramento', cursive; color: #1a1a1a; font-size: 1.3rem; text-align: center; display: block; margin-top: 5px; }
+
+        .texto-manuscrito {
+            padding: 10px 30px 40px 30px; font-family: 'Sacramento', cursive; font-size: 1.8rem; line-height: 1.4; color: #2b2b2b; text-align: left;
+        }
+        .texto-manuscrito p { margin-bottom: 15px; text-indent: 20px; }
+        .assinatura-carta { display: block; text-align: right; margin-top: 30px; font-weight: bold; color: #aa1e1e; font-size: 2rem; }
+
+        .particula-revelacao { position: absolute; pointer-events: none; opacity: 0; font-family: 'Pacifico', cursive; z-index: 102; }
+
+        /* =========================================
+            RESTANTE DOS ESTILOS
+           ========================================= */
+        .original-header { text-align: center; padding: 40px 20px; border-bottom: 2px solid #330000; margin-bottom: 30px; }
+        .original-header h1 { font-family: 'Pacifico', cursive; font-size: 2.5rem; color: #ff0000; text-shadow: 0 0 10px rgba(255, 0, 0, 0.5); }
+        .sections section { animation-delay: calc(var(--delay) * 0.3s); }
+        .timeline-item, .trip-item { display: flex; flex-direction: column; gap: 10px; background: #0a0a0a; padding: 20px; border-radius: 10px; border: 1px solid #1a1a1a; margin-bottom: 20px; text-align: left; }
+        .timeline-item h3, .trip-item h3 { font-size: 1.3rem; color: #ff0000; }
+        .final-footer { text-align: center; padding: 30px 20px; border-top: 2px solid #330000; color: #aaaaaa; margin-top: 40px; }
+
+        @media (max-width: 768px) {
+            .login-container { padding: 30px 20px; }
+            .hero { padding: 60px 15px; }
+            .hero h1 { font-size: 2.8rem; }
+            section { padding: 20px; margin: 20px auto; }
+            .foto-card { height: 450px; }
+            
+            /* Ajustes Mobile para a nova carta */
+            .envelope-wrapper { margin: 150px auto 80px auto; }
+            .mensagem.aberta .carta-papel { height: 480px; transform: translateY(-130px) scale(1.03); }
+            .texto-manuscrito { font-size: 1.6rem; padding: 10px 20px 30px 20px; }
+            .foto-polaroid-interna { width: 70%; margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="telaLogin">
+        <div class="coracao-fundo" style="left: 10%; animation-duration: 6s; animation-delay: 0s;"></div>
+        <div class="coracao-fundo" style="left: 30%; animation-duration: 8s; animation-delay: 2s;"></div>
+        <div class="coracao-fundo" style="left: 50%; animation-duration: 5s; animation-delay: 1s;"></div>
+        <div class="coracao-fundo" style="left: 70%; animation-duration: 7s; animation-delay: 3s;"></div>
+        <div class="coracao-fundo" style="left: 90%; animation-duration: 6s; animation-delay: 0.5s;"></div>
+
+        <div class="login-container" id="loginBox">
+            <h1>Nosso Cantinho</h1>
+            <p>Para entrar, confirme a data de namoro mais Auruda de todas.</p>
+            <input type="date" id="dataSenha" required pattern="\d{4}-\d{2}-\d{2}">
+            <button onclick="verificarData()">Entrar ❤️</button>
+            <div class="erro-msg" id="erro">Não acredito que você errou.😡</div>
+        </div>
+    </div>
+
+    <div id="particulas-container"></div>
+
+    <div id="conteudoPrincipal">
+        <header class="original-header">
+            <h1>Para Meu Amor</h1>
+        </header>
+
+        <div class="content sections">
+
+            <section class="timeline" style="--delay: 1">
+                <h2>Nossa História</h2>
+                <div class="timeline-item">
+                    <h3>Primeiro Encontro</h3>
+                    <p>O dia em que tudo começou. Onde fomos...</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Primeiro Beijo</h3>
+                    <p>Um momento inesquecível...</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>O Pedido de Namoro</h3>
+                    <p>O momento em que decidimos trilhar este caminho juntos...</p>
+                </div>
+            </section>
+
+            <section class="timer-section" style="--delay: 2">
+                <h2>Tempo Juntos</h2>
+                <div class="contador-box" id="contador">
+                    <div><b id="dias">0</b><span>Dias</span></div>
+                    <div><b id="horas">0</b><span>Horas</span></div>
+                    <div><b id="minutos">0</b><span>Minutos</span></div>
+                    <div><b id="segundos">0</b><span>Segundos</span></div>
+                </div>
+            </section>
+
+            <section style="--delay: 3">
+                <h2>memorias</h2>
+                <p style="color: #aaaaaa; font-size: 0.85rem; margin-bottom: 10px;">(Deslize para o lado)</p>
+                <div class="galeria-container" id="galeriaSlider">
+                    <div class="galeria-wrapper" id="galeriaWrapper">
+                        <div class="foto-card"><img src="imagens/999041ce-4dfe-4082-9772-30baaedafea4.jpg" alt="foto 1"></div>
+                        <div class="foto-card"><img src="imagens/5ecaddbd-4e38-470c-83c9-d902edf22d83.jpg" alt="Foto 2"></div>
+                        <div class="foto-card"><img src="imagens/62bdac32-bb15-4d28-a6c4-c459f81b633f.jpg" alt="Foto 3"></div>
+                        <div class="foto-card"><img src="imagens/7abf1cbb-e0bf-4c2b-a339-ca10b21bbf18.jpg" alt="Foto 4"></div>
+                        <div class="foto-card"><img src="imagens/5ee103fd-1f29-408f-8e43-68bd6a9fca20.jpg" alt="Foto 5"></div>
+                        <div class="foto-card"><img src="imagens/WhatsApp Image 2026-07-16 at 21.46.45.jpeg" alt="Foto 6"></div>
+                        <div class="foto-card"><img src="imagens/WhatsApp Image 2026-07-16 at 21.46.44.jpeg" alt="Foto 7"></div>
+                    </div>
+                </div>
+                <div class="paginacao-dots" id="paginacaoDots"></div>
+            </section>
+
+            <section class="playlist" style="--delay: 4">
+                <h2>Playlist Especial</h2>
+                <p>Nossas músicas preferidas...</p>
+                <p style="color: #aaaaaa; font-size: 0.85rem; margin-bottom: 15px;">Dê o play para ouvir enquanto vê nossas memórias...</p>
+                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/2dNIZYFrxp9gU2YrpNl8uI?utm_source=generator&theme=0&si=ecf3e429dd8f4d52" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </section>
+
+            <!-- ==============================================
+                 CARTA NOVA COM CLIQUE DE ABRIR E FECHAR
+                 ============================================== -->
+            <section class="mensagem" style="--delay: 5">
+                <h2>Por que Te Amo</h2>
+                <p style="color: #aaaaaa; font-size: 0.85rem; margin-bottom: 10px;">(Toque no envelope para abrir. Toque fora do papel para guardar)</p>
+
+                <!-- Adicionamos o onclick no próprio envelope agora -->
+                <div class="envelope-wrapper" onclick="toggleCarta(event)">
+                    <div class="flap"><div class="selo-cera"></div></div>
+                    <div class="envelope-front"></div>
+                    
+                    <div class="carta-papel">
+                        <div class="foto-polaroid-interna">
+                            <img src="imagens/999041ce-4dfe-4082-9772-30baaedafea4.jpg" alt="Nós dois">
+                            <span class="legenda-polaroid">Meu lugar favorito ❤️</span>
+                        </div>
+
+                        <div class="texto-manuscrito">
+                            <p>Olá, Lola! Bem... você é a pessoa mais incrível que eu já conheci, porque com esse pouco tempo que lhe conheço, percebo o quanto você é parecida comigo. É até estranho conhecer alguém que consegue ser tão estranha quanto eu (isso é um elogio).</p>
+                            <p>Você é a minha primeira vez de muitas coisas, e me fez perceber o quanto é bom ter alguém que não sai da cabeça, me entende, e que me faça sentir melhor sobre meus gostos e minha autoestima.</p>
+                            <p>Então, eu só queria te dizer que quero continuar te conhecendo, te fazer feliz, e continuar aprendendo mais coisas com você. Eu te amo, e esse site vai ser atualizado com o tempo, com fotos e memórias novas. 😊</p>
+                            <span class="assinatura-carta">Te amo muito, Lola! ❤️</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <header class="hero" style="--delay: 6">
+                <h1>Para a garota mais especial que eu já conheci</h1>
+                <p>Fiz esse cantinho só para nós dois.</p>
+            </header>
+
+        </div>
+
+        <footer class="final-footer">
+            <p>Com todo o meu amor, de mim para você.</p>
+        </footer>
+    </div>
+
+    <!-- =========================================
+         LÓGICA DO SITE E ANIMAÇÕES
+         ========================================= -->
+    <script>
+        const dataSenhaCorreta = "2026-07-06";
+        const dataInicioNamoro = new Date(2026, 5, 5, 0, 0, 0).getTime();
+
+        function verificarData() {
+            const dataInserida = document.getElementById('dataSenha').value.trim();
+            const telaLogin = document.getElementById('telaLogin');
+            const loginBox = document.getElementById('loginBox');
+            const conteudoPrincipal = document.getElementById('conteudoPrincipal');
+            const erro = document.getElementById('erro');
+            const containerParticulas = document.getElementById('particulas-container');
+
+            if(!dataInserida){
+                loginBox.classList.add("shake");
+                setTimeout(() => loginBox.classList.remove("shake"), 400);
+                return;
+            }
+
+            if (dataSenhaCorreta && dataInserida === dataSenhaCorreta) {
+                erro.style.display = "none";
+                criarExplosao67();
+                loginBox.style.transform = "scale(0.5)";
+                loginBox.style.opacity = "0";
+                telaLogin.style.opacity = "0";
+
+                setTimeout(() => {
+                    conteudoPrincipal.style.display = "block"; 
+                    telaLogin.style.display = "none";
+                    containerParticulas.style.display = "block"; 
+                    criarParticulas(); 
+                    iniciarSlider(); 
+                    iniciarContador(); 
+                }, 1200);
+
+            } else {
+                loginBox.classList.add("shake");
+                erro.style.display = "block";
+                setTimeout(() => loginBox.classList.remove("shake"), 400);
+            }
+        }
+
+        function criarExplosao67() {
+            const quantidade = window.innerWidth < 768 ? 40 : 65;
+            const container = document.body;
+
+            for (let i = 0; i < quantidade; i++) {
+                const numero = document.createElement('div');
+                numero.classList.add('numero-explosao');
+                numero.innerText = '67';
+                const angulo = Math.random() * Math.PI * 2; 
+                const velocidade = (window.innerWidth < 768 ? 100 : 180) + Math.random() * (window.innerWidth < 768 ? 200 : 400);
+                const dx = Math.cos(angulo) * velocidade;
+                const dy = Math.sin(angulo) * velocidade;
+                const rot = (Math.random() * 60) - 30;
+
+                numero.style.setProperty('--dx', `${dx}px`);
+                numero.style.setProperty('--dy', `${dy}px`);
+                numero.style.setProperty('--rot', `${rot}deg`);
+                numero.style.left = `calc(50vw - 20px)`;
+                numero.style.top = `calc(50vh - 20px)`;
+
+                const cores = ['#ff0000', '#ff3333', '#cc0000', '#ff6666'];
+                numero.style.color = cores[Math.floor(Math.random() * cores.length)];
+                if(Math.random() > 0.5) numero.style.textShadow = `0 0 10px ${numero.style.color}`;
+
+                container.appendChild(numero);
+                setTimeout(() => numero.remove(), 1200);
+            }
+        }
+
+        function criarParticulas() {
+            const container = document.getElementById('particulas-container');
+            const quantidade = window.innerWidth < 768 ? 40 : 80;
+            for (let i = 0; i < quantidade; i++) {
+                const particula = document.createElement('div');
+                particula.classList.add('particula');
+                particula.style.left = Math.random() * 100 + 'vw';
+                const tamanho = 2 + Math.random() * 3 + 'px';
+                particula.style.width = tamanho;
+                particula.style.height = tamanho;
+                particula.style.animationDelay = Math.random() * 8 + 's';
+                particula.style.animationDuration = 6 + Math.random() * 8 + 's';
+                container.appendChild(particula);
+            }
+        }
+
+        // ===============================================
+        // NOVA FUNÇÃO: ABRE E FECHA A CARTA
+        // ===============================================
+        function toggleCarta(event) {
+            const mensagemSection = document.querySelector('.mensagem');
+            const estaAberta = mensagemSection.classList.contains('aberta');
+
+            // Se a carta estiver aberta e o clique foi DENTRO do papel (para rolar ou ler), nós não fazemos nada (não fecha)
+            if (estaAberta && event.target.closest('.carta-papel')) {
+                return;
+            }
+
+            // Se estiver fechada, a gente abre
+            if (!estaAberta) {
+                mensagemSection.classList.add('aberta');
+                criarParticulasRevelacao();
+            } else {
+                // Se estiver aberta e clicar FORA do papel (na aba, no fundo do envelope), a gente fecha
+                mensagemSection.classList.remove('aberta');
+            }
+        }
+
+        function criarParticulasRevelacao() {
+            const quantidade = 50; 
+            const cores = ['#ff0000', '#ff4d6d', '#ffffff']; 
+            const containerParticulas = document.body;
+            const envelopeWrapper = document.querySelector('.envelope-wrapper');
+            if(!envelopeWrapper) return;
+
+            const rect = envelopeWrapper.getBoundingClientRect();
+            const posX = rect.left + rect.width / 2;
+            const posY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < quantidade; i++) {
+                const particula = document.createElement('div');
+                particula.classList.add('particula-revelacao');
+                particula.innerText = Math.random() > 0.3 ? '❤️' : '✨';
+                
+                const angulo = Math.random() * Math.PI * 2; 
+                const velocidade = 100 + Math.random() * 300; 
+                const dx = Math.cos(angulo) * velocidade;
+                const dy = Math.sin(angulo) * velocidade;
+                const rot = (Math.random() * 60) - 30; 
+
+                particula.style.left = `${posX}px`;
+                particula.style.top = `${posY}px`;
+                particula.style.color = cores[Math.floor(Math.random() * cores.length)];
+                
+                particula.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${dx}px, ${dy}px) scale(1.8) rotate(${rot}deg)`, opacity: 0 }
+                ], { duration: 1500, easing: 'ease-out', fill: 'forwards' });
+
+                containerParticulas.appendChild(particula);
+                setTimeout(() => particula.remove(), 1500);
+            }
+        }
+
+        function iniciarSlider() {
+            const slider = document.getElementById('galeriaSlider');
+            const wrapper = document.getElementById('galeriaWrapper');
+            const fotos = document.querySelectorAll('.foto-card');
+            const dotsContainer = document.getElementById('paginacaoDots');
+
+            if(fotos.length === 0) return;
+            let isDragging = false, startX, currentTranslate = 0, prevTranslate = 0, currentIndex = 0;
+
+            dotsContainer.innerHTML = ''; 
+            fotos.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (index === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => mudarFoto(index));
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = document.querySelectorAll('.dot');
+            slider.addEventListener('mousedown', dragStart); slider.addEventListener('mouseup', dragEnd);
+            slider.addEventListener('mousemove', dragAction); slider.addEventListener('mouseleave', dragEnd);
+            slider.addEventListener('touchstart', dragStart, {passive: true}); slider.addEventListener('touchend', dragEnd);
+            slider.addEventListener('touchmove', dragAction);
+
+            function dragStart(e) {
+                isDragging = true; slider.classList.add('arrastando');
+                startX = getPositionX(e); wrapper.style.transition = 'none'; 
+            }
+            function dragAction(e) {
+                if (!isDragging) return;
+                const currentPosition = getPositionX(e);
+                currentTranslate = prevTranslate + (currentPosition - startX);
+                const limitRight = -(fotos.length - 1) * slider.offsetWidth;
+                if(currentTranslate > 50) currentTranslate = 50;
+                if(currentTranslate < limitRight - 50) currentTranslate = limitRight - 50;
+                setSliderPosition();
+            }
+            function dragEnd() {
+                if(!isDragging) return;
+                isDragging = false; slider.classList.remove('arrastando');
+                wrapper.style.transition = 'transform 0.5s ease-out'; 
+                const movedBy = currentTranslate - prevTranslate;
+                const threshold = slider.offsetWidth * 0.2;
+                if (movedBy < -threshold && currentIndex < fotos.length - 1) currentIndex += 1;
+                else if (movedBy > threshold && currentIndex > 0) currentIndex -= 1;
+                mudarFoto(currentIndex);
+            }
+            function mudarFoto(index) {
+                currentIndex = index; currentTranslate = currentIndex * -slider.offsetWidth; prevTranslate = currentTranslate;
+                setSliderPosition(); dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+            }
+            function getPositionX(e) { return e.type.includes('touch') ? e.touches[0].clientX : e.clientX; }
+            function setSliderPosition() { wrapper.style.transform = `translateX(${currentTranslate}px)`; }
+            window.addEventListener('resize', () => { wrapper.style.transition = 'none'; mudarFoto(currentIndex); });
+        }
+
+        function iniciarContador() {
+            function atualizar() {
+                const agora = new Date().getTime();
+                const diferenca = agora - dataInicioNamoro;
+                if (diferenca < 0) {
+                     document.getElementById("contador").innerHTML = "<div><b>❤️</b><span>Aguardando...</span></div>"; return;
+                }
+                document.getElementById("dias").innerHTML = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+                document.getElementById("horas").innerHTML = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutos").innerHTML = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("segundos").innerHTML = Math.floor((diferenca % (1000 * 60)) / 1000);
+            }
+            atualizar(); setInterval(atualizar, 1000);        }
+    </script>
+</body>
+</html>
