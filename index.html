@@ -27,62 +27,26 @@
             TELA DE LOGIN
            ========================================= */
         #telaLogin {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
             background: linear-gradient(135deg, #000000 0%, #330000 100%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 200;
-            transition: opacity 1.2s ease-out;
-            padding: 20px;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 200; transition: opacity 1.2s ease-out; padding: 20px;
         }
 
         .login-container {
-            background: rgba(15, 15, 15, 0.98);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
-            border: 1px solid #440000;
-            text-align: center;
-            width: 100%;
-            max-width: 400px;
-            transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
-            z-index: 10;
+            background: rgba(15, 15, 15, 0.98); padding: 40px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2); border: 1px solid #440000;
+            text-align: center; width: 100%; max-width: 400px;
+            transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out; z-index: 10;
         }
-
-        .login-container h1 {
-            font-family: 'Pacifico', cursive;
-            color: #ff0000;
-            margin-bottom: 10px;
-            font-size: 2.5rem;
-            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
-        }
-
-        .login-container p {
-            color: #cccccc;
-            margin-bottom: 25px;
-            font-size: 1rem;
-        }
+        .login-container h1 { font-family: 'Pacifico', cursive; color: #ff0000; margin-bottom: 10px; font-size: 2.5rem; text-shadow: 0 0 10px rgba(255, 0, 0, 0.5); }
+        .login-container p { color: #cccccc; margin-bottom: 25px; font-size: 1rem; }
 
         input[type="date"] {
-            width: 100%;
-            padding: 15px;
-            background-color: #1a1a1a;
-            border: 2px solid #440000;
-            border-radius: 10px;
-            font-family: 'Poppins', sans-serif;
-            color: #ffffff;
-            outline: none;
-            margin-bottom: 20px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-            -webkit-appearance: none;
+            width: 100%; padding: 15px; background-color: #1a1a1a; border: 2px solid #440000;
+            border-radius: 10px; font-family: 'Poppins', sans-serif; color: #ffffff; outline: none;
+            margin-bottom: 20px; font-size: 16px; transition: border-color 0.3s; -webkit-appearance: none;
         }
-
         input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
         input[type="date"]:focus { border-color: #ff0000; }
 
@@ -94,41 +58,22 @@
         }
         button:hover { background: #cc0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.6); }
         button:active { transform: scale(0.98); }
-
         .erro-msg { color: #ff4444; font-size: 0.9rem; margin-top: 15px; display: none; font-weight: 600; }
-
         .shake { animation: tremer 0.4s; }
-        @keyframes tremer {
-            0% { transform: translateX(0); } 25% { transform: translateX(-10px); }
-            50% { transform: translateX(10px); } 75% { transform: translateX(-10px); }
-            100% { transform: translateX(0); }
-        }
+        @keyframes tremer { 0% { transform: translateX(0); } 25% { transform: translateX(-10px); } 50% { transform: translateX(10px); } 75% { transform: translateX(-10px); } 100% { transform: translateX(0); } }
 
         /* Corações Flutuantes */
-        .coracao-fundo {
-            position: absolute; bottom: -100px; width: 20px; height: 20px;
-            background-color: #660000; transform: rotate(-45deg); animation: flutuar 5s infinite ease-in; opacity: 0.4;
-        }
+        .coracao-fundo { position: absolute; bottom: -100px; width: 20px; height: 20px; background-color: #660000; transform: rotate(-45deg); animation: flutuar 5s infinite ease-in; opacity: 0.4; }
         .coracao-fundo::before, .coracao-fundo::after { content: ''; position: absolute; width: 20px; height: 20px; background-color: #660000; border-radius: 50%; }
         .coracao-fundo::before { top: -10px; left: 0; } .coracao-fundo::after { top: 0; left: 10px; }
-
-        @keyframes flutuar {
-            0% { transform: translateY(0) rotate(-45deg) scale(1); opacity: 0.4; }
-            100% { transform: translateY(-100vh) rotate(-45deg) scale(1.5); opacity: 0; }
-        }
+        @keyframes flutuar { 0% { transform: translateY(0) rotate(-45deg) scale(1); opacity: 0.4; } 100% { transform: translateY(-100vh) rotate(-45deg) scale(1.5); opacity: 0; } }
 
         /* Partículas de fundo */
         #particulas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; display: none; }
         .particula { position: absolute; width: 3px; height: 3px; background-color: #ff0000; border-radius: 50%; opacity: 0; box-shadow: 0 0 5px #ff0000; animation: flutuarParticula 8s linear infinite; }
-        @keyframes flutuarParticula {
-            0% { transform: translateY(110vh) scale(1); opacity: 0; } 10% { opacity: 0.7; }
-            90% { opacity: 0.7; } 100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
-        }
+        @keyframes flutuarParticula { 0% { transform: translateY(110vh) scale(1); opacity: 0; } 10% { opacity: 0.7; } 90% { opacity: 0.7; } 100% { transform: translateY(-10vh) scale(1.2); opacity: 0; } }
 
-        .numero-explosao {
-            position: fixed; pointer-events: none; z-index: 101; font-family: 'Poppins', sans-serif;
-            font-weight: 600; font-size: 2rem; color: #ff0000;
-        }
+        .numero-explosao { position: fixed; pointer-events: none; z-index: 101; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 2rem; color: #ff0000; }
 
         /* =========================================
             CONTEÚDO PRINCIPAL
@@ -152,57 +97,51 @@
         section h2 { font-family: 'Sacramento', cursive; font-size: 3rem; color: #ff0000; margin-bottom: 20px; text-shadow: 0 0 5px rgba(255, 0, 0, 0.3); line-height: 1.2; }
 
         /* =========================================
-            ÁRVORE ANIMADA (Maior e no Cronômetro)
+            ÁRVORE ANIMADA + MENSAGEM SECRETA
            ========================================= */
         .arvore-animada-container {
-            position: relative;
-            width: 100%;
-            max-width: 320px; 
-            margin: 0 auto 30px auto; 
-            display: block;
+            position: relative; width: 100%; max-width: 320px; margin: 0 auto 30px auto; display: block;
+            cursor: pointer; /* Mostra que é clicável */
+            -webkit-tap-highlight-color: transparent;
         }
 
         .linha-arvore {
-            fill: none;
-            stroke: #5c2c16; 
-            stroke-width: 5;
-            stroke-linecap: round;
-            stroke-dasharray: 1500;
-            stroke-dashoffset: 1500;
-            animation: crescerTronco 3s ease-out 0.8s forwards;
+            fill: none; stroke: #5c2c16; stroke-width: 5; stroke-linecap: round;
+            stroke-dasharray: 1500; stroke-dashoffset: 1500; animation: crescerTronco 3s ease-out 0.8s forwards;
         }
-
         @keyframes crescerTronco { to { stroke-dashoffset: 0; } }
 
-        .folha-coracao {
-            opacity: 0;
-            animation: nascerFolha 0.6s ease-out forwards;
+        .folha-coracao { opacity: 0; animation: nascerFolha 0.6s ease-out forwards; pointer-events: none; }
+        .folha-coracao:nth-of-type(1) { animation-delay: 2.2s; } .folha-coracao:nth-of-type(2) { animation-delay: 2.3s; } .folha-coracao:nth-of-type(3) { animation-delay: 2.4s; }
+        .folha-coracao:nth-of-type(4) { animation-delay: 2.5s; } .folha-coracao:nth-of-type(5) { animation-delay: 2.6s; } .folha-coracao:nth-of-type(6) { animation-delay: 2.7s; }
+        .folha-coracao:nth-of-type(7) { animation-delay: 2.8s; } .folha-coracao:nth-of-type(8) { animation-delay: 2.9s; } .folha-coracao:nth-of-type(9) { animation-delay: 3.0s; }
+        .folha-coracao:nth-of-type(10) { animation-delay: 3.1s; } .folha-coracao:nth-of-type(11) { animation-delay: 3.2s; } .folha-coracao:nth-of-type(12) { animation-delay: 3.3s; }
+        .folha-coracao:nth-of-type(13) { animation-delay: 3.4s; } .folha-coracao:nth-of-type(14) { animation-delay: 3.5s; } .folha-coracao:nth-of-type(15) { animation-delay: 3.6s; }
+        .folha-coracao:nth-of-type(16) { animation-delay: 3.7s; } .folha-coracao:nth-of-type(17) { animation-delay: 3.8s; } .folha-coracao:nth-of-type(18) { animation-delay: 3.9s; }
+        @keyframes nascerFolha { 0% { opacity: 0; transform: translateY(10px) scale(0.5); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+
+        /* Estilo do Modal (Mensagem Secreta da Árvore) */
+        .modal-secreto {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 999; display: flex;
+            justify-content: center; align-items: center; padding: 20px;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+            backdrop-filter: blur(5px);
         }
-
-        .folha-coracao:nth-of-type(1) { animation-delay: 2.2s; }
-        .folha-coracao:nth-of-type(2) { animation-delay: 2.3s; }
-        .folha-coracao:nth-of-type(3) { animation-delay: 2.4s; }
-        .folha-coracao:nth-of-type(4) { animation-delay: 2.5s; }
-        .folha-coracao:nth-of-type(5) { animation-delay: 2.6s; }
-        .folha-coracao:nth-of-type(6) { animation-delay: 2.7s; }
-        .folha-coracao:nth-of-type(7) { animation-delay: 2.8s; }
-        .folha-coracao:nth-of-type(8) { animation-delay: 2.9s; }
-        .folha-coracao:nth-of-type(9) { animation-delay: 3.0s; }
-        .folha-coracao:nth-of-type(10) { animation-delay: 3.1s; }
-        .folha-coracao:nth-of-type(11) { animation-delay: 3.2s; }
-        .folha-coracao:nth-of-type(12) { animation-delay: 3.3s; }
-        .folha-coracao:nth-of-type(13) { animation-delay: 3.4s; }
-        .folha-coracao:nth-of-type(14) { animation-delay: 3.5s; }
-        .folha-coracao:nth-of-type(15) { animation-delay: 3.6s; }
-        .folha-coracao:nth-of-type(16) { animation-delay: 3.7s; }
-        .folha-coracao:nth-of-type(17) { animation-delay: 3.8s; }
-        .folha-coracao:nth-of-type(18) { animation-delay: 3.9s; }
-
-        @keyframes nascerFolha {
-            0% { opacity: 0; transform: translateY(10px) scale(0.5); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+        .modal-secreto.mostrar { opacity: 1; pointer-events: auto; }
+        
+        .modal-conteudo {
+            background: #110505; border: 2px solid #5a0000; border-radius: 20px;
+            padding: 35px 25px; text-align: center; max-width: 400px;
+            transform: scale(0.8) translateY(20px); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 40px rgba(255, 0, 0, 0.3);
         }
+        .modal-secreto.mostrar .modal-conteudo { transform: scale(1) translateY(0); }
+        .modal-conteudo h3 { font-family: 'Sacramento', cursive; font-size: 3rem; color: #ff0000; margin-bottom: 10px; line-height: 1; }
+        .modal-conteudo p { font-size: 1.05rem; color: #e0e0e0; margin-bottom: 25px; line-height: 1.6; }
+        .modal-conteudo button { width: auto; padding: 12px 30px; font-size: 1rem; border-radius: 30px; }
 
+        /* Contadores e Galeria */
         .contador-box { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; font-size: 1.5rem; font-weight: bold; color: #ff0000; }
         .contador-box div { background: #000000; padding: 15px 20px; border-radius: 10px; flex: 1 1 calc(25% - 15px); min-width: 80px; border: 1px solid #330000; }
         .contador-box b { display: block; font-size: 2rem; line-height: 1; }
@@ -220,79 +159,42 @@
         /* =========================================
             CARTA DE AMOR: POLAROID + MANUSCRITO
            ========================================= */
-        .envelope-wrapper {
-            position: relative; width: 100%; max-width: 350px; height: 220px; background-color: #330000;
-            margin: 180px auto 100px auto; border-radius: 8px; box-shadow: 0 10px 25px rgba(255, 0, 0, 0.15);
-            cursor: pointer; perspective: 1000px; -webkit-tap-highlight-color: transparent;
-        }
-
-        .envelope-front {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #5a0000;
-            clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); z-index: 3; border-radius: 8px; border-bottom: 2px solid #330000;
-        }
-
-        .flap {
-            position: absolute; top: 0; left: 0; width: 100%; height: 65%; background-color: #7a0000;
-            clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 0.4s ease-in-out 0.6s, z-index 0s 0.6s; z-index: 5;
-        }
-
-        .selo-cera {
-            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: 60px; height: 60px;
-            background-color: #aa1e1e; border-radius: 50%; border: 2px solid #8c1919; box-shadow: 0 4px 6px rgba(0,0,0,0.4);
-            display: flex; justify-content: center; align-items: center; font-size: 1.5rem; transition: opacity 0.3s ease 1s, transform 0.3s ease 1s;
-        }
+        .envelope-wrapper { position: relative; width: 100%; max-width: 350px; height: 220px; background-color: #330000; margin: 180px auto 100px auto; border-radius: 8px; box-shadow: 0 10px 25px rgba(255, 0, 0, 0.15); cursor: pointer; perspective: 1000px; -webkit-tap-highlight-color: transparent; }
+        .envelope-front { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #5a0000; clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); z-index: 3; border-radius: 8px; border-bottom: 2px solid #330000; }
+        .flap { position: absolute; top: 0; left: 0; width: 100%; height: 65%; background-color: #7a0000; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 0.4s ease-in-out 0.6s, z-index 0s 0.6s; z-index: 5; }
+        .selo-cera { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: 60px; height: 60px; background-color: #aa1e1e; border-radius: 50%; border: 2px solid #8c1919; box-shadow: 0 4px 6px rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; font-size: 1.5rem; transition: opacity 0.3s ease 1s, transform 0.3s ease 1s; }
         .selo-cera::after { content: '❤️'; text-shadow: 0 0 5px rgba(0,0,0,0.5); }
-
-        .carta-papel {
-            position: absolute; bottom: 15px; left: 15px; right: 15px; height: 180px; background-color: #fdfbf7;
-            background-image: radial-gradient(#d1ccc0 1px, transparent 1px); background-size: 10px 10px; border-radius: 5px; z-index: 2; 
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.05), 0 5px 15px rgba(0,0,0,0.2); overflow-y: auto; overflow-x: hidden;
-            transition: transform 0.6s ease-in-out, height 0.6s ease-in-out, z-index 0s 0.6s;
-        }
-
+        .carta-papel { position: absolute; bottom: 15px; left: 15px; right: 15px; height: 180px; background-color: #fdfbf7; background-image: radial-gradient(#d1ccc0 1px, transparent 1px); background-size: 10px 10px; border-radius: 5px; z-index: 2; box-shadow: inset 0 0 20px rgba(0,0,0,0.05), 0 5px 15px rgba(0,0,0,0.2); overflow-y: auto; overflow-x: hidden; transition: transform 0.6s ease-in-out, height 0.6s ease-in-out, z-index 0s 0.6s; }
         .foto-polaroid-interna, .texto-manuscrito { opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease; }
         .texto-manuscrito { transform: translateY(20px); }
         .foto-polaroid-interna { transform: rotate(-3deg) scale(0.9); }
-
+        
         .mensagem.aberta .flap { transform: rotateX(180deg); z-index: 1; transition: transform 0.4s ease-in-out, z-index 0s 0.2s; }
         .mensagem.aberta .selo-cera { opacity: 0; transform: translateX(-50%) scale(0.5); transition: opacity 0.2s, transform 0.2s; }
-        .mensagem.aberta .carta-papel {
-            transform: translateY(-160px) scale(1.03); height: 520px; z-index: 10; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-            transition: transform 0.8s ease-in-out 0.4s, height 0.8s ease-in-out 0.4s, z-index 0s 0.4s;
-        }
+        .mensagem.aberta .carta-papel { transform: translateY(-160px) scale(1.03); height: 520px; z-index: 10; box-shadow: 0 20px 50px rgba(0,0,0,0.6); transition: transform 0.8s ease-in-out 0.4s, height 0.8s ease-in-out 0.4s, z-index 0s 0.4s; }
         .mensagem.aberta .foto-polaroid-interna { opacity: 1; transform: rotate(-3deg) scale(1.05); transition: opacity 0.6s ease 1s, transform 0.6s ease 1s; }
         .mensagem.aberta .texto-manuscrito { opacity: 1; transform: translateY(0); transition: opacity 0.8s ease 1.2s, transform 0.8s ease 1.2s; }
 
-        .foto-polaroid-interna {
-            background: white; padding: 10px 10px 25px 10px; width: 80%; max-width: 200px; margin: 30px auto 20px auto;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15); position: relative;
-        }
-        .foto-polaroid-interna::before {
-            content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(5deg);
-            width: 60px; height: 22px; background-color: rgba(255, 255, 255, 0.5); border: 1px solid rgba(0,0,0,0.05);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05); z-index: 2;
-        }
+        .foto-polaroid-interna { background: white; padding: 10px 10px 25px 10px; width: 80%; max-width: 200px; margin: 30px auto 20px auto; box-shadow: 0 4px 10px rgba(0,0,0,0.15); position: relative; }
+        .foto-polaroid-interna::before { content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(5deg); width: 60px; height: 22px; background-color: rgba(255, 255, 255, 0.5); border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 1px 3px rgba(0,0,0,0.05); z-index: 2; }
         .foto-polaroid-interna img { width: 100%; height: 180px; object-fit: cover; filter: sepia(20%) contrast(1.1); }
         .legenda-polaroid { font-family: 'Sacramento', cursive; color: #1a1a1a; font-size: 1.3rem; text-align: center; display: block; margin-top: 5px; }
 
         .texto-manuscrito { padding: 10px 30px 40px 30px; font-family: 'Sacramento', cursive; font-size: 1.8rem; line-height: 1.4; color: #2b2b2b; text-align: left; }
         .texto-manuscrito p { margin-bottom: 15px; text-indent: 20px; }
         .assinatura-carta { display: block; text-align: right; margin-top: 30px; font-weight: bold; color: #aa1e1e; font-size: 2rem; }
-
         .particula-revelacao { position: absolute; pointer-events: none; opacity: 0; font-family: 'Pacifico', cursive; z-index: 102; }
-
         .final-footer { text-align: center; padding: 30px 20px; border-top: 2px solid #330000; color: #aaaaaa; margin-top: 40px; }
 
         @media (max-width: 768px) {
-            .login-container { padding: 30px 20px; }
-            .hero { padding: 60px 15px; }
-            .hero h1 { font-size: 2.8rem; }
-            section { padding: 20px; margin: 20px auto; }
-            .foto-card { height: 450px; }
+            .login-container { padding: 30px 20px; } .hero { padding: 60px 15px; } .hero h1 { font-size: 2.8rem; }
+            section { padding: 20px; margin: 20px auto; } .foto-card { height: 450px; }
             .envelope-wrapper { margin: 150px auto 80px auto; }
             .mensagem.aberta .carta-papel { height: 480px; transform: translateY(-130px) scale(1.03); }
             .texto-manuscrito { font-size: 1.6rem; padding: 10px 20px 30px 20px; }
             .foto-polaroid-interna { width: 70%; margin-top: 20px; }
+            .modal-conteudo h3 { font-size: 2.5rem; }
+            .modal-conteudo p { font-size: 0.95rem; }
         }
     </style>
 </head>
@@ -325,24 +227,18 @@
 
         <div class="content sections">
 
+            <!-- CRONÔMETRO COM A ÁRVORE GIGANTE CLICÁVEL -->
             <section class="timer-section" style="--delay: 2">
                 <h2>Tempo Juntos</h2>
                 
-                <div class="arvore-animada-container">
+                <!-- Adicionado onclick="clicarArvore(event)" -->
+                <div class="arvore-animada-container" onclick="clicarArvore(event)">
                     <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                         <path class="linha-arvore" d="
-                            M100,200 Q100,150 100,100 
-                            M100,160 Q60,130 40,90 
-                            M40,90 Q20,70 10,50
-                            M100,150 Q150,130 160,90 
-                            M160,90 Q180,70 190,50
-                            M100,120 Q70,90 50,40 
-                            M100,120 Q130,90 150,40
-                            M100,100 Q100,60 100,20
-                            M60,110 Q40,110 30,120
-                            M140,110 Q160,110 170,120
-                            M100,70 Q80,50 70,20
-                            M100,70 Q120,50 130,20" />
+                            M100,200 Q100,150 100,100 M100,160 Q60,130 40,90 M40,90 Q20,70 10,50
+                            M100,150 Q150,130 160,90 M160,90 Q180,70 190,50 M100,120 Q70,90 50,40 
+                            M100,120 Q130,90 150,40 M100,100 Q100,60 100,20 M60,110 Q40,110 30,120
+                            M140,110 Q160,110 170,120 M100,70 Q80,50 70,20 M100,70 Q120,50 130,20" />
                         
                         <text x="0" y="60" font-size="24" class="folha-coracao">❤️</text>
                         <text x="25" y="100" font-size="20" class="folha-coracao">❤️</text>
@@ -429,6 +325,17 @@
         </footer>
     </div>
 
+    <!-- ==============================================
+         MENSAGEM SECRETA DA ÁRVORE (ESCONDIDA)
+         ============================================== -->
+    <div id="modalArvore" class="modal-secreto">
+        <div class="modal-conteudo">
+            <h3>Nosso Amor</h3>
+            <p>Assim como essa árvore, meu sentimento por você tem raízes fortes e não para de crescer. Cada pequena folha e cada momento ao seu lado são as coisas mais importantes pra mim.</p>
+            <button onclick="fecharMensagemArvore()">Também te amo!</button>
+        </div>
+    </div>
+
     <!-- =========================================
          LÓGICA DO SITE E ANIMAÇÕES
          ========================================= -->
@@ -464,7 +371,7 @@
                     criarParticulas(); 
                     iniciarSlider(); 
                     iniciarContador(); 
-                    iniciarQuedaCoracoes(); // INICIA A QUEDA DOS CORAÇÕES DA ÁRVORE
+                    iniciarQuedaCoracoes();
                 }, 1200);
 
             } else {
@@ -474,18 +381,60 @@
             }
         }
 
-        // --- NOVA FUNÇÃO: FAZ OS CORAÇÕES CAÍREM DA ÁRVORE E ACUMULAREM NO CHÃO ---
+        // ==============================================
+        // NOVA FUNÇÃO: CLIQUE DA ÁRVORE E EXPLOSÃO
+        // ==============================================
+        function clicarArvore(event) {
+            // 1. Gera uma explosão massiva de corações no local do toque
+            const clickX = event.clientX || window.innerWidth / 2;
+            const clickY = event.clientY || window.innerHeight / 2;
+            const cores = ['#ff0000', '#ff4d6d', '#ffffff', '#ff9999']; 
+            
+            for (let i = 0; i < 40; i++) {
+                const particula = document.createElement('div');
+                particula.classList.add('particula-revelacao');
+                particula.innerText = Math.random() > 0.2 ? '❤️' : '✨';
+                
+                const angulo = Math.random() * Math.PI * 2; 
+                const velocidade = 100 + Math.random() * 400; // Vai bem longe
+                const dx = Math.cos(angulo) * velocidade;
+                const dy = Math.sin(angulo) * velocidade;
+                const rot = (Math.random() * 90) - 45; 
+
+                particula.style.left = `${clickX}px`;
+                particula.style.top = `${clickY}px`;
+                particula.style.fontSize = `${10 + Math.random() * 15}px`;
+                particula.style.color = cores[Math.floor(Math.random() * cores.length)];
+                
+                particula.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${dx}px, ${dy}px) scale(2) rotate(${rot}deg)`, opacity: 0 }
+                ], { duration: 1200, easing: 'ease-out', fill: 'forwards' });
+
+                document.body.appendChild(particula);
+                setTimeout(() => particula.remove(), 1200);
+            }
+
+            // 2. Mostra a mensagem secreta com um pequeno atraso de 0.6s
+            setTimeout(() => {
+                document.getElementById('modalArvore').classList.add('mostrar');
+            }, 600);
+        }
+
+        function fecharMensagemArvore() {
+            document.getElementById('modalArvore').classList.remove('mostrar');
+        }
+
+        // --- QUEDA DOS CORAÇÕES NATURAIS ---
         function iniciarQuedaCoracoes() {
             const container = document.querySelector('.arvore-animada-container');
             if (!container) return;
 
             let coracoesNoChao = 0;
-            const maxCoracoes = 35; // Limite para o celular não travar
+            const maxCoracoes = 35;
 
-            // Espera 4.5s (tempo da árvore crescer) antes de começar a cair as folhas
             setTimeout(() => {
                 setInterval(() => {
-                    // Apaga o coração mais velho se passar do limite
                     if (coracoesNoChao > maxCoracoes) {
                         const antigos = container.querySelectorAll('.coracao-caido');
                         if (antigos.length > 0) antigos[0].remove();
@@ -499,9 +448,8 @@
                     coracao.style.pointerEvents = 'none';
                     coracao.style.textShadow = '0 0 5px rgba(0,0,0,0.3)';
                     
-                    // Nasce em um lugar aleatório perto dos galhos de cima
-                    const startX = 20 + Math.random() * 60; // Posição X (horizontal)
-                    const startY = 10 + Math.random() * 40; // Posição Y (vertical)
+                    const startX = 20 + Math.random() * 60; 
+                    const startY = 10 + Math.random() * 40; 
                     
                     const size = 12 + Math.random() * 10;
                     coracao.style.fontSize = `${size}px`;
@@ -509,25 +457,22 @@
 
                     container.appendChild(coracao);
 
-                    // Vai cair para o chão (perto dos 90% a 105% da altura da árvore)
                     const dropY = 90 + Math.random() * 15; 
-                    const moveX = (Math.random() - 0.5) * 30; // Balança de um lado pro outro caindo
+                    const moveX = (Math.random() - 0.5) * 30;
                     const dropX = startX + moveX;
                     const rot = Math.random() * 360; 
 
-                    // Animação de queda
                     coracao.animate([
                         { top: `${startY}%`, left: `${startX}%`, transform: `rotate(0deg)`, opacity: 0, offset: 0 },
                         { top: `${startY}%`, left: `${startX}%`, transform: `rotate(0deg)`, opacity: 1, offset: 0.1 },
                         { top: `${dropY}%`, left: `${dropX}%`, transform: `rotate(${rot}deg)`, opacity: 1, offset: 1 }
                     ], {
-                        duration: 3000 + Math.random() * 2000, // Demora de 3 a 5 segundos caindo
+                        duration: 3000 + Math.random() * 2000, 
                         easing: 'ease-in-out',
                         fill: 'forwards'
                     });
-
                     coracoesNoChao++;
-                }, 800); // Cai um coração a cada 0.8 segundos
+                }, 800); 
             }, 4500); 
         }
 
