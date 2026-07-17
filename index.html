@@ -151,6 +151,58 @@
         }
         section h2 { font-family: 'Sacramento', cursive; font-size: 3rem; color: #ff0000; margin-bottom: 20px; text-shadow: 0 0 5px rgba(255, 0, 0, 0.3); line-height: 1.2; }
 
+        /* =========================================
+            ÁRVORE ANIMADA (Maior e no Cronômetro)
+           ========================================= */
+        .arvore-animada-container {
+            position: relative;
+            width: 100%;
+            max-width: 320px; 
+            margin: 0 auto 30px auto; 
+            display: block;
+        }
+
+        .linha-arvore {
+            fill: none;
+            stroke: #5c2c16; 
+            stroke-width: 5;
+            stroke-linecap: round;
+            stroke-dasharray: 1500;
+            stroke-dashoffset: 1500;
+            animation: crescerTronco 3s ease-out 0.8s forwards;
+        }
+
+        @keyframes crescerTronco { to { stroke-dashoffset: 0; } }
+
+        .folha-coracao {
+            opacity: 0;
+            animation: nascerFolha 0.6s ease-out forwards;
+        }
+
+        .folha-coracao:nth-of-type(1) { animation-delay: 2.2s; }
+        .folha-coracao:nth-of-type(2) { animation-delay: 2.3s; }
+        .folha-coracao:nth-of-type(3) { animation-delay: 2.4s; }
+        .folha-coracao:nth-of-type(4) { animation-delay: 2.5s; }
+        .folha-coracao:nth-of-type(5) { animation-delay: 2.6s; }
+        .folha-coracao:nth-of-type(6) { animation-delay: 2.7s; }
+        .folha-coracao:nth-of-type(7) { animation-delay: 2.8s; }
+        .folha-coracao:nth-of-type(8) { animation-delay: 2.9s; }
+        .folha-coracao:nth-of-type(9) { animation-delay: 3.0s; }
+        .folha-coracao:nth-of-type(10) { animation-delay: 3.1s; }
+        .folha-coracao:nth-of-type(11) { animation-delay: 3.2s; }
+        .folha-coracao:nth-of-type(12) { animation-delay: 3.3s; }
+        .folha-coracao:nth-of-type(13) { animation-delay: 3.4s; }
+        .folha-coracao:nth-of-type(14) { animation-delay: 3.5s; }
+        .folha-coracao:nth-of-type(15) { animation-delay: 3.6s; }
+        .folha-coracao:nth-of-type(16) { animation-delay: 3.7s; }
+        .folha-coracao:nth-of-type(17) { animation-delay: 3.8s; }
+        .folha-coracao:nth-of-type(18) { animation-delay: 3.9s; }
+
+        @keyframes nascerFolha {
+            0% { opacity: 0; transform: translateY(10px) scale(0.5); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
         .contador-box { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; font-size: 1.5rem; font-weight: bold; color: #ff0000; }
         .contador-box div { background: #000000; padding: 15px 20px; border-radius: 10px; flex: 1 1 calc(25% - 15px); min-width: 80px; border: 1px solid #330000; }
         .contador-box b { display: block; font-size: 2rem; line-height: 1; }
@@ -202,7 +254,6 @@
         .texto-manuscrito { transform: translateY(20px); }
         .foto-polaroid-interna { transform: rotate(-3deg) scale(0.9); }
 
-        /* ESTADO ABERTO DA CARTA */
         .mensagem.aberta .flap { transform: rotateX(180deg); z-index: 1; transition: transform 0.4s ease-in-out, z-index 0s 0.2s; }
         .mensagem.aberta .selo-cera { opacity: 0; transform: translateX(-50%) scale(0.5); transition: opacity 0.2s, transform 0.2s; }
         .mensagem.aberta .carta-papel {
@@ -230,12 +281,6 @@
 
         .particula-revelacao { position: absolute; pointer-events: none; opacity: 0; font-family: 'Pacifico', cursive; z-index: 102; }
 
-        /* =========================================
-            RESTANTE DOS ESTILOS
-           ========================================= */
-        .sections section { animation-delay: calc(var(--delay) * 0.3s); }
-        .timeline-item, .trip-item { display: flex; flex-direction: column; gap: 10px; background: #0a0a0a; padding: 20px; border-radius: 10px; border: 1px solid #1a1a1a; margin-bottom: 20px; text-align: left; }
-        .timeline-item h3, .trip-item h3 { font-size: 1.3rem; color: #ff0000; }
         .final-footer { text-align: center; padding: 30px 20px; border-top: 2px solid #330000; color: #aaaaaa; margin-top: 40px; }
 
         @media (max-width: 768px) {
@@ -273,9 +318,6 @@
 
     <div id="conteudoPrincipal">
         
-        <!-- ==============================================
-             CABEÇALHO PRINCIPAL (Movido para o topo)
-             ============================================== -->
         <header class="hero" style="--delay: 1">
             <h1>Para a garota mais especial que eu já conheci</h1>
             <p>Fiz esse cantinho só para nós dois.</p>
@@ -283,29 +325,47 @@
 
         <div class="content sections">
 
-            <!-- 
-            SEÇÃO NOSSA HISTÓRIA (Escondida temporariamente a seu pedido. 
-            Para voltar, é só apagar os símbolos de seta e exclamação que estão em volta dela)
-            
-            <section class="timeline" style="--delay: 2">
-                <h2>Nossa História</h2>
-                <div class="timeline-item">
-                    <h3>Primeiro Encontro</h3>
-                    <p>O dia em que tudo começou. Onde fomos...</p>
-                </div>
-                <div class="timeline-item">
-                    <h3>Primeiro Beijo</h3>
-                    <p>Um momento inesquecível...</p>
-                </div>
-                <div class="timeline-item">
-                    <h3>O Pedido de Namoro</h3>
-                    <p>O momento em que decidimos trilhar este caminho juntos...</p>
-                </div>
-            </section>
-            -->
-
             <section class="timer-section" style="--delay: 2">
                 <h2>Tempo Juntos</h2>
+                
+                <div class="arvore-animada-container">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <path class="linha-arvore" d="
+                            M100,200 Q100,150 100,100 
+                            M100,160 Q60,130 40,90 
+                            M40,90 Q20,70 10,50
+                            M100,150 Q150,130 160,90 
+                            M160,90 Q180,70 190,50
+                            M100,120 Q70,90 50,40 
+                            M100,120 Q130,90 150,40
+                            M100,100 Q100,60 100,20
+                            M60,110 Q40,110 30,120
+                            M140,110 Q160,110 170,120
+                            M100,70 Q80,50 70,20
+                            M100,70 Q120,50 130,20" />
+                        
+                        <text x="0" y="60" font-size="24" class="folha-coracao">❤️</text>
+                        <text x="25" y="100" font-size="20" class="folha-coracao">❤️</text>
+                        <text x="175" y="60" font-size="22" class="folha-coracao">❤️</text>
+                        <text x="145" y="100" font-size="26" class="folha-coracao">❤️</text>
+                        <text x="35" y="45" font-size="18" class="folha-coracao">❤️</text>
+                        <text x="135" y="45" font-size="20" class="folha-coracao">❤️</text>
+                        <text x="88" y="25" font-size="24" class="folha-coracao">❤️</text>
+                        <text x="15" y="130" font-size="18" class="folha-coracao">❤️</text>
+                        <text x="155" y="130" font-size="20" class="folha-coracao">❤️</text>
+                        <text x="55" y="25" font-size="16" class="folha-coracao">❤️</text>
+                        <text x="115" y="25" font-size="18" class="folha-coracao">❤️</text>
+                        
+                        <text x="75" y="75" font-size="14" class="folha-coracao">❤️</text>
+                        <text x="115" y="75" font-size="12" class="folha-coracao">❤️</text>
+                        <text x="45" y="75" font-size="15" class="folha-coracao">❤️</text>
+                        <text x="140" y="75" font-size="14" class="folha-coracao">❤️</text>
+                        <text x="95" y="55" font-size="16" class="folha-coracao">❤️</text>
+                        <text x="85" y="105" font-size="13" class="folha-coracao">❤️</text>
+                        <text x="105" y="105" font-size="15" class="folha-coracao">❤️</text>
+                    </svg>
+                </div>
+
                 <div class="contador-box" id="contador">
                     <div><b id="dias">0</b><span>Dias</span></div>
                     <div><b id="horas">0</b><span>Horas</span></div>
@@ -354,9 +414,9 @@
 
                         <div class="texto-manuscrito">
                             <p>Olá, Lola! Bem... você é a pessoa mais incrível que eu já conheci, porque com esse pouco tempo que lhe conheço, percebo o quanto você é parecida comigo. É até estranho conhecer alguém que consegue ser tão estranha quanto eu (isso é um elogio).</p>
-                            <p>Você é a minha primeira vez de muitas coisas, e me fez perceber o quanto é bom ter alguém que não sai da cabeça, me entende, e que me faça sentir melhor.</p>
+                            <p>Você é a minha primeira vez de muitas coisas, e me fez perceber o quanto é bom ter alguém que não sai da cabeça, me entende, e que me faça sentir melhor sobre meus gostos e minha autoestima.</p>
                             <p>Então, eu só queria te dizer que quero continuar te conhecendo, te fazer feliz, e continuar aprendendo mais coisas com você. Eu te amo, e esse site vai ser atualizado com o tempo, com fotos e memórias novas. 😊</p>
-                            <span class="assinatura-carta">Te amo muito. - Diego! ❤️</span>
+                            <span class="assinatura-carta">Te amo muito, Lola! ❤️</span>
                         </div>
                     </div>
                 </div>
@@ -404,6 +464,7 @@
                     criarParticulas(); 
                     iniciarSlider(); 
                     iniciarContador(); 
+                    iniciarQuedaCoracoes(); // INICIA A QUEDA DOS CORAÇÕES DA ÁRVORE
                 }, 1200);
 
             } else {
@@ -411,6 +472,63 @@
                 erro.style.display = "block";
                 setTimeout(() => loginBox.classList.remove("shake"), 400);
             }
+        }
+
+        // --- NOVA FUNÇÃO: FAZ OS CORAÇÕES CAÍREM DA ÁRVORE E ACUMULAREM NO CHÃO ---
+        function iniciarQuedaCoracoes() {
+            const container = document.querySelector('.arvore-animada-container');
+            if (!container) return;
+
+            let coracoesNoChao = 0;
+            const maxCoracoes = 35; // Limite para o celular não travar
+
+            // Espera 4.5s (tempo da árvore crescer) antes de começar a cair as folhas
+            setTimeout(() => {
+                setInterval(() => {
+                    // Apaga o coração mais velho se passar do limite
+                    if (coracoesNoChao > maxCoracoes) {
+                        const antigos = container.querySelectorAll('.coracao-caido');
+                        if (antigos.length > 0) antigos[0].remove();
+                        coracoesNoChao--;
+                    }
+
+                    const coracao = document.createElement('div');
+                    coracao.classList.add('coracao-caido');
+                    coracao.innerText = '❤️';
+                    coracao.style.position = 'absolute';
+                    coracao.style.pointerEvents = 'none';
+                    coracao.style.textShadow = '0 0 5px rgba(0,0,0,0.3)';
+                    
+                    // Nasce em um lugar aleatório perto dos galhos de cima
+                    const startX = 20 + Math.random() * 60; // Posição X (horizontal)
+                    const startY = 10 + Math.random() * 40; // Posição Y (vertical)
+                    
+                    const size = 12 + Math.random() * 10;
+                    coracao.style.fontSize = `${size}px`;
+                    coracao.style.zIndex = '1'; 
+
+                    container.appendChild(coracao);
+
+                    // Vai cair para o chão (perto dos 90% a 105% da altura da árvore)
+                    const dropY = 90 + Math.random() * 15; 
+                    const moveX = (Math.random() - 0.5) * 30; // Balança de um lado pro outro caindo
+                    const dropX = startX + moveX;
+                    const rot = Math.random() * 360; 
+
+                    // Animação de queda
+                    coracao.animate([
+                        { top: `${startY}%`, left: `${startX}%`, transform: `rotate(0deg)`, opacity: 0, offset: 0 },
+                        { top: `${startY}%`, left: `${startX}%`, transform: `rotate(0deg)`, opacity: 1, offset: 0.1 },
+                        { top: `${dropY}%`, left: `${dropX}%`, transform: `rotate(${rot}deg)`, opacity: 1, offset: 1 }
+                    ], {
+                        duration: 3000 + Math.random() * 2000, // Demora de 3 a 5 segundos caindo
+                        easing: 'ease-in-out',
+                        fill: 'forwards'
+                    });
+
+                    coracoesNoChao++;
+                }, 800); // Cai um coração a cada 0.8 segundos
+            }, 4500); 
         }
 
         function criarExplosao67() {
@@ -466,9 +584,7 @@
             const mensagemSection = document.querySelector('.mensagem');
             const estaAberta = mensagemSection.classList.contains('aberta');
 
-            if (estaAberta && event.target.closest('.carta-papel')) {
-                return;
-            }
+            if (estaAberta && event.target.closest('.carta-papel')) return;
 
             if (!estaAberta) {
                 mensagemSection.classList.add('aberta');
